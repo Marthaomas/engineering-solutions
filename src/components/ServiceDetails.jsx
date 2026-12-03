@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 const services = [
@@ -76,6 +77,7 @@ const services = [
 ];
 
 export default function ServiceDetails() {
+  const [activeServiceId, setActiveServiceId] = useState(null);
   return (
     <section
       id="services"
@@ -119,53 +121,98 @@ export default function ServiceDetails() {
               }}
               className="group scroll-mt-28"
             >
-              <div className="group/card relative isolate h-[390px] overflow-hidden rounded-2xl bg-[#102f28] sm:h-[410px]">
-                <img
-                  src={service.image}
-                  alt={service.title}
-                  loading={index > 2 ? "lazy" : "eager"}
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover/card:scale-105"
-                />
+           
+<div className="group/card relative isolate h-[390px] overflow-hidden rounded-2xl bg-[#102f28] sm:h-[410px]">
+  {(() => {
+    const isActive = activeServiceId === service.id;
 
-                <div className="absolute inset-0 bg-gradient-to-t from-[#102f28]/75 via-[#102f28]/15 to-transparent transition-opacity duration-500 group-hover/card:opacity-0" />
+    return (
+      <>
+        <img
+          src={service.image}
+          alt={service.title}
+          loading={index > 2 ? "lazy" : "eager"}
+          className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover/card:scale-105"
+        />
 
-                <div className="absolute inset-x-0 bottom-0 z-10 p-6 transition-opacity duration-300 group-hover/card:opacity-0">
-                  <h3 className="max-w-[330px] text-[25px] font-semibold leading-tight tracking-[-0.02em] text-white sm:text-[28px]">
-                    {service.title}
-                  </h3>
-                </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-[#102f28]/75 via-[#102f28]/15 to-transparent transition-opacity duration-500 group-hover/card:opacity-0" />
 
-                <div className="absolute inset-x-0 bottom-0 z-20 flex max-h-full translate-y-full flex-col justify-center overflow-y-auto bg-[rgba(13,92,72,0.78)] p-6 backdrop-blur-[3px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/card:translate-y-0 group-focus-within/card:translate-y-0 sm:p-7">
-                  <h3 className="text-[24px] font-semibold leading-tight tracking-[-0.02em] text-white sm:text-[27px]">
-                    {service.title}
-                  </h3>
+        {/* Mobile tap target and card title */}
+        <button
+          type="button"
+          onClick={() =>
+            setActiveServiceId(isActive ? null : service.id)
+          }
+          aria-expanded={isActive}
+          aria-label={`${isActive ? "Close" : "View"} ${service.title} details`}
+          className={`absolute inset-0 z-10 flex items-end justify-between p-6 text-left text-white md:pointer-events-none md:group-hover/card:opacity-0 ${
+            isActive ? "opacity-0 md:opacity-100" : "opacity-100"
+          }`}
+        >
+          <span className="max-w-[330px] text-[25px] font-semibold leading-tight tracking-[-0.02em] sm:text-[28px]">
+            {service.title}
+          </span>
 
-                  <p className="mt-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-white/90">
-                    {service.tagline}
-                  </p>
+          <span className="rounded-full border border-white/70 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider md:hidden">
+            View
+          </span>
+        </button>
 
-                  <p className="mt-4 text-[13px] leading-6 text-white sm:text-[14px]">
-                    {service.description}
-                  </p>
+        {/* Service details */}
+        <div
+          className={`absolute inset-x-0 bottom-0 z-20 flex max-h-full flex-col justify-center overflow-y-auto bg-[rgba(13,92,72,0.88)] p-6 backdrop-blur-[3px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-7 ${
+            isActive ? "translate-y-0" : "translate-y-full"
+          } md:translate-y-full md:group-hover/card:translate-y-0 md:group-focus-within/card:translate-y-0`}
+        >
+          <div className="mb-3 flex items-center justify-between gap-3">
+            <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-white/70 md:hidden">
+              Service details
+            </span>
 
-                  <Link
-  to={
-    service.id === "project-services"
-      ? "/project-services"
-      : service.id === "engineering-services"
-        ? "/engineering-solutions"
-        : `/services/${service.id}`
-  }
-  aria-label={`Learn more about ${service.title}`}
-  className="group/link mt-6 inline-flex w-fit items-center gap-2 border-b border-white/60 pb-1 text-[12px] font-bold text-white transition-colors hover:border-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
->
-  <span>Explore Service</span>
-  <span className="transition-transform duration-300 group-hover/link:translate-x-1">
-    →
-  </span>
-</Link>
-                </div>
-              </div>
+            <button
+              type="button"
+              onClick={() => setActiveServiceId(null)}
+              aria-label={`Close ${service.title} details`}
+              className="ml-auto rounded-full border border-white/60 px-3 py-1.5 text-xs text-white transition-colors hover:bg-white hover:text-[#102f28] md:hidden"
+            >
+              Close ×
+            </button>
+          </div>
+
+          <h3 className="text-[24px] font-semibold leading-tight tracking-[-0.02em] text-white sm:text-[27px]">
+            {service.title}
+          </h3>
+
+          <p className="mt-3 text-[12px] font-semibold uppercase tracking-[0.12em] text-white/90">
+            {service.tagline}
+          </p>
+
+          <p className="mt-4 text-[13px] leading-6 text-white sm:text-[14px]">
+            {service.description}
+          </p>
+
+          <Link
+            to={
+              service.id === "project-services"
+                ? "/project-services"
+                : service.id === "engineering-services"
+                  ? "/engineering-solutions"
+                  : `/services/${service.id}`
+            }
+            aria-label={`Learn more about ${service.title}`}
+            className="group/link mt-6 inline-flex w-fit items-center gap-2 border-b border-white/60 pb-1 text-[12px] font-bold text-white transition-colors hover:border-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+          >
+            <span>Explore Service</span>
+            <span className="transition-transform duration-300 group-hover/link:translate-x-1">
+              →
+            </span>
+          </Link>
+        </div>
+      </>
+    );
+  })()}
+</div>
+
             </motion.article>
           ))}
         </div>

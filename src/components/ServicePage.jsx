@@ -555,8 +555,8 @@ function ServiceDetail({ service, slug }) {
       <ServiceHero service={service} />
 
       <section id="service-content" className="scroll-mt-24 px-5 py-14 sm:px-8 lg:px-12 lg:py-20 xl:px-16">
-        <div className="mx-auto grid max-w-[1400px] gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
-          <aside className="h-fit lg:sticky lg:top-28">
+      <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-20">
+      <aside className="h-fit rounded-2xl border border-[#dce5de] bg-white p-5 sm:p-6 lg:sticky lg:top-28">
             <Eyebrow>Explore This Service</Eyebrow>
             <h2 className="mt-4 font-serif text-3xl leading-tight text-[#173d31]">
               Areas of focus
@@ -650,7 +650,7 @@ function ServiceDetail({ service, slug }) {
               {context.focusIntro}
             </p>
           </div>
-          <div className="mt-12 grid gap-5 md:grid-cols-3">
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:mt-12 sm:gap-5 md:grid-cols-3">
             {context.stages.map(([heading, description], index) => (
               <article key={heading} className="rounded-2xl border border-[#dce5de] bg-[#f5f5ef] p-6 sm:p-7">
                 <p className="text-xs font-bold tracking-[0.18em] text-[#0d7658]">
