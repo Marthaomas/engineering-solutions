@@ -145,7 +145,7 @@ export default function ServiceDetails() {
           }
           aria-expanded={isActive}
           aria-label={`${isActive ? "Close" : "View"} ${service.title} details`}
-          className={`absolute inset-0 z-10 flex items-end justify-between p-6 text-left text-white md:pointer-events-none md:group-hover/card:opacity-0 ${
+          className={`absolute inset-0 z-10 flex items-end justify-between p-6 text-left text-white [@media(hover:hover)_and_(pointer:fine)]:pointer-events-none [@media(hover:hover)_and_(pointer:fine)]:group-hover/card:opacity-0 ${
             isActive ? "opacity-0 md:opacity-100" : "opacity-100"
           }`}
         >
@@ -153,7 +153,7 @@ export default function ServiceDetails() {
             {service.title}
           </span>
 
-          <span className="rounded-full border border-white/70 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider md:hidden">
+          <span className="rounded-full border border-white/70 px-3 py-2 text-[10px] font-semibold uppercase tracking-wider [@media(hover:hover)_and_(pointer:fine)]:hidden">
             View
           </span>
         </button>
@@ -161,8 +161,8 @@ export default function ServiceDetails() {
         {/* Service details */}
         <div
           className={`absolute inset-x-0 bottom-0 z-20 flex max-h-full flex-col justify-center overflow-y-auto bg-[rgba(13,92,72,0.88)] p-6 backdrop-blur-[3px] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] sm:p-7 ${
-            isActive ? "translate-y-0" : "translate-y-full"
-          } md:translate-y-full md:group-hover/card:translate-y-0 md:group-focus-within/card:translate-y-0`}
+  isActive ? "translate-y-0" : "translate-y-full"
+} [@media(hover:hover)_and_(pointer:fine)]:group-hover/card:translate-y-0 [@media(hover:hover)_and_(pointer:fine)]:group-focus-within/card:translate-y-0`}
         >
           <div className="mb-3 flex items-center justify-between gap-3">
             <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-white/70 md:hidden">
@@ -173,7 +173,7 @@ export default function ServiceDetails() {
               type="button"
               onClick={() => setActiveServiceId(null)}
               aria-label={`Close ${service.title} details`}
-              className="ml-auto rounded-full border border-white/60 px-3 py-1.5 text-xs text-white transition-colors hover:bg-white hover:text-[#102f28] md:hidden"
+              className="ml-auto rounded-full border border-white/60 px-3 py-1.5 text-xs text-white transition-colors hover:bg-white hover:text-[#102f28] [@media(hover:hover)_and_(pointer:fine)]:hidden"
             >
               Close ×
             </button>
